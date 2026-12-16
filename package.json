@@ -1,0 +1,10 @@
+{
+  "name": "geo-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PC GEO operations workspace with SQLite and a Feishu CLI adapter",
+  "scripts": {
+    "dev": "python3 scripts/preview.py",
+    "test": "python3 -m unittest discover -s tests -v"
+  }
+}

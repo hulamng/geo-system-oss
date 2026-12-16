@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142532">
+  <meta name="description" content="面向技术公司的 GEO 运营工作台。管理策略、证据、内容和客户反馈。">
+  <title>GEO 工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#overview" aria-label="GEO 工作台首页"><span class="brand-icon">G</span><span>GEO<span class="brand-subtitle">运营工作台</span></span></a>
+      <div class="workspace-pill"><span class="workspace-avatar">工</span><span id="sidebar-workspace">本地工作空间</span></div>
+      <div class="nav-caption">工作空间</div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="status-light"></span><span id="connection-label">正在连接本地服务</span></div>
+        <button class="profile-button" data-action="workspace-edit"><span class="avatar">我</span><span><strong id="operator-name">市场负责人</strong><small>单人协作模式</small></span><span class="profile-cog" aria-hidden="true">⚙</span></button>
+      </div>
+    </aside>
+    <main class="main-shell">
+      <header class="topbar"><div><div class="breadcrumb">工作空间 <span>/</span> <span id="breadcrumb-page">总览</span></div><h1 id="page-title">今日工作</h1></div><div class="topbar-actions"><span class="operator-pill">一人兼任 · 分职责留痕</span><button class="button secondary small" data-action="refresh" id="refresh-button">刷新</button></div></header>
+      <div id="demo-banner"></div>
+      <div class="content" id="page-content" aria-live="polite"><div class="initial-loading"><span class="spinner"></span><p>正在打开工作空间…</p></div></div>
+      <footer class="app-footer"><span>GEO 工作台 <span class="footer-separator">/</span> 工作数据保存在本机</span><span id="last-updated">正在连接</span></footer>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><form id="modal-form"><header class="modal-header"><div><h2 id="modal-title"></h2><p id="modal-description"></p></div><button type="button" class="icon-button" id="modal-close" aria-label="关闭对话框">×</button></header><div class="modal-body" id="modal-body"></div><div class="form-error" id="modal-error" role="alert" hidden></div><footer class="modal-footer"><button type="button" class="button secondary" id="modal-cancel">取消</button><button class="button primary" type="submit" id="modal-submit">保存</button></footer></form></dialog>
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+  <input type="file" id="file-input" accept=".json,.csv" hidden>
+  <script src="/app.js" defer></script>
+</body>
+</html>
